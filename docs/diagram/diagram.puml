@@ -1,40 +1,59 @@
-
 @startuml
 left to right direction
 
 actor "Администратор" as Admin
-actor "Пользователь" as User
+actor "Сотрудник" as Employee
 
 rectangle "ShelterAccounting" {
-  usecase "Авторизация" as AuthAdmin
-  usecase "Авторизация" as AuthUser
 
-  usecase "Просмотр списков\nпользователей" as UC1
-  usecase "Регистрация\nпользователей" as UC2
-  usecase "Редактирование\nданных пользователей" as UC3
-  usecase "Удаление\nпользователя" as UC4
-  usecase "Добавление\nживотного в реестр" as UC5
-  usecase "Изменение информации\nо животном в реестре" as UC6
-  usecase "Просмотр реестра\nучёта животных" as UC7
+  usecase "Авторизация" as Auth
+
+  usecase "Просмотр животных" as ViewAnimals
+  usecase "Поиск животных" as SearchAnimals
+
+  usecase "Просмотр владельцев" as ViewOwners
+  usecase "Поиск владельцев" as SearchOwners
+
+  usecase "Добавление животного" as AddAnimal
+  usecase "Изменение статуса животного" as ChangeStatus
+  usecase "Удаление животного" as DeleteAnimal
+  usecase "Назначение владельца" as AssignOwner
+
+  usecase "Добавление владельца" as AddOwner
+  usecase "Редактирование владельца" as EditOwner
+  usecase "Удаление владельца" as DeleteOwner
+
+  usecase "Создание сотрудника" as AddEmployee
+  usecase "Удаление сотрудника" as DeleteEmployee
+
+  usecase "Экспорт данных" as Export
 }
 
-Admin --> AuthAdmin
-User --> AuthUser
+Admin --> Auth
+Employee --> Auth
 
-AuthAdmin --> UC1
-AuthAdmin --> UC2
-AuthAdmin --> UC3
-AuthAdmin --> UC4
-AuthAdmin --> UC5
-AuthAdmin --> UC6
-AuthAdmin --> UC7
+Admin --> ViewAnimals
+Admin --> SearchAnimals
+Admin --> ViewOwners
+Admin --> SearchOwners
 
-AuthUser --> UC1
-AuthUser --> UC2
-AuthUser --> UC3
-AuthUser --> UC4
-AuthUser --> UC5
-AuthUser --> UC6
-AuthUser --> UC7
+Employee --> ViewAnimals
+Employee --> SearchAnimals
+Employee --> ViewOwners
+Employee --> SearchOwners
+
+Admin --> AddAnimal
+Admin --> ChangeStatus
+Admin --> DeleteAnimal
+Admin --> AssignOwner
+
+Admin --> AddOwner
+Admin --> EditOwner
+Admin --> DeleteOwner
+
+Admin --> AddEmployee
+Admin --> DeleteEmployee
+
+Admin --> Export
 
 @enduml
