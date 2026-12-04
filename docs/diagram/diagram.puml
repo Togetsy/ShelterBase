@@ -1,59 +1,51 @@
+
 @startuml
 left to right direction
 
 actor "Администратор" as Admin
 actor "Сотрудник" as Employee
 
-rectangle "ShelterAccounting" {
+rectangle ShelterAccounting {
+    usecase "Авторизация" as AdminAuth
+    usecase "Авторизация" as EmployeeAuth
 
-  usecase "Авторизация" as Auth
+    usecase "Просмотр животных" as ViewAnimals
+    usecase "Поиск животных" as SearchAnimals
+    usecase "Просмотр владельцев" as ViewOwners
 
-  usecase "Просмотр животных" as ViewAnimals
-  usecase "Поиск животных" as SearchAnimals
+    usecase "Добавление животного" as AddAnimal
+    usecase "Изменение статуса" as ChangeStatus
+    usecase "Удаление животного" as DeleteAnimal
+    usecase "Назначение владельца" as AssignOwner
 
-  usecase "Просмотр владельцев" as ViewOwners
-  usecase "Поиск владельцев" as SearchOwners
+    usecase "Добавление владельца" as AddOwner
+    usecase "Редактирование владельца" as EditOwner
+    usecase "Удаление владельца" as DeleteOwner
 
-  usecase "Добавление животного" as AddAnimal
-  usecase "Изменение статуса животного" as ChangeStatus
-  usecase "Удаление животного" as DeleteAnimal
-  usecase "Назначение владельца" as AssignOwner
-
-  usecase "Добавление владельца" as AddOwner
-  usecase "Редактирование владельца" as EditOwner
-  usecase "Удаление владельца" as DeleteOwner
-
-  usecase "Создание сотрудника" as AddEmployee
-  usecase "Удаление сотрудника" as DeleteEmployee
-
-  usecase "Экспорт данных" as Export
+    usecase "Создание сотрудника" as AddEmployee
+    usecase "Удаление сотрудника" as DeleteEmployee
+    usecase "Экспорт данных" as Export
 }
 
-Admin --> Auth
-Employee --> Auth
+Admin --> AdminAuth
+Employee --> EmployeeAuth
 
-Admin --> ViewAnimals
-Admin --> SearchAnimals
-Admin --> ViewOwners
-Admin --> SearchOwners
+AdminAuth --> ViewAnimals
+AdminAuth --> SearchAnimals
+AdminAuth --> ViewOwners
+AdminAuth --> AddAnimal
+AdminAuth --> ChangeStatus
+AdminAuth --> DeleteAnimal
+AdminAuth --> AssignOwner
+AdminAuth --> AddOwner
+AdminAuth --> EditOwner
+AdminAuth --> DeleteOwner
+AdminAuth --> AddEmployee
+AdminAuth --> DeleteEmployee
+AdminAuth --> Export
 
-Employee --> ViewAnimals
-Employee --> SearchAnimals
-Employee --> ViewOwners
-Employee --> SearchOwners
-
-Admin --> AddAnimal
-Admin --> ChangeStatus
-Admin --> DeleteAnimal
-Admin --> AssignOwner
-
-Admin --> AddOwner
-Admin --> EditOwner
-Admin --> DeleteOwner
-
-Admin --> AddEmployee
-Admin --> DeleteEmployee
-
-Admin --> Export
+EmployeeAuth --> ViewAnimals
+EmployeeAuth --> SearchAnimals
+EmployeeAuth --> ViewOwners
 
 @enduml

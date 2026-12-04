@@ -1,3 +1,4 @@
+
 @startuml
 hide methods
 hide stereotypes
@@ -28,6 +29,16 @@ entity ANIMALS {
   owner_id : INTEGER <<FK>>
 }
 
+entity USERS {
+  * id : INTEGER <<PK>>
+  --
+  * username : TEXT <<UNIQUE>>
+  * password_hash : TEXT
+  * salt : TEXT
+  * role : TEXT
+}
+
 SPECIES ||--o{ ANIMALS : "1:N"
 OWNERS ||--o{ ANIMALS : "1:N"
+
 @enduml
